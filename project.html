@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Checklist 3: the viewport meta tag -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Ian Griffith</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a href="index.html">Home</a>
+      <a href="project.html">Projects</a>
+      <a href="contact.html">Contact</a>
+      <button id="dark-btn" class="btn btn-light btn-sm">Dark mode</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Projects</h1>
+    <p>What I have built in ISAN 3360 so far, and what comes next.</p>
+
+    <!-- Checklist 4: class="gallery" makes a grid. One column on a phone, three on wider screens. -->
+    <section class="gallery">
+      <div class="card">
+        <h2>Password checker</h2>
+        <img src="images/project-password.png" alt="Screenshot of my password checker rating a password as Strong">
+        <p>A password strength checker that rates a password as Weak, OK, or Strong as you type. I wrote the JavaScript rules that check its length and whether it has a number.</p>
+        <a href="password-checker/index.html">View the project</a>
+      </div>
+      <div class="card">
+        <h2>Credit score page</h2>
+        <img src="images/project-credit.png" alt="Screenshot of my credit score checker and calculator page">
+        <p>A calculator and credit score checker that labels a score from Poor to Exceptional as you type. I wrote the JavaScript functions and built the score ranges and factors lists from arrays.</p>
+        <a href="credit-score/index.html">View the project</a>
+      </div>
+      <div class="card">
+        <h2>Dark mode portfolio</h2>
+        <img src="images/headshot.jpg" alt="My headshot from the home page of this site">
+        <p>This site, which I built over Assignments 5, 6 and 7. I added a list built from an array, a Dark mode button, and a contact form.</p>
+        <a href="index.html">View the project</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 Ian Griffith</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
