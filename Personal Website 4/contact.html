@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Ian Griffith</title>
+  <meta name="description" content="Send Ian Griffith a message.">
+  <link rel="icon" href="images/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Turn dark mode on before the page shows, so it does not flash white -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && systemDark)) document.documentElement.classList.add("dark");
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <!-- The same nav sits on every page -->
+  <header>
+    <nav class="container" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="project.html">Projects</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <button id="dark-btn" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <h1>Contact me</h1>
+    <p class="lead">Hiring for a cybersecurity role, or have a question about a project? Write to me here.</p>
+
+    <form id="contact-form" class="form">
+      <label for="name">Name</label>
+      <input type="text" id="name" autocomplete="name" required>
+
+      <label for="message">Message (at least 20 characters)</label>
+      <textarea id="message" rows="6" required></textarea>
+      <p id="form-message" class="message" role="status"></p>
+
+      <button type="submit" class="button">Write the email</button>
+      <p class="muted small">This opens your email app with the message filled in.</p>
+    </form>
+  </main>
+
+  <footer>
+    <p class="container">&copy; 2026 Ian Griffith</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

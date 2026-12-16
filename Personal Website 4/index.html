@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ian Griffith, cybersecurity student at Texas State</title>
+  <meta name="description" content="Ian Griffith is a Computer Information Systems major at Texas State University looking for a cybersecurity analyst internship or entry-level role.">
+  <link rel="icon" href="images/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Turn dark mode on before the page shows, so it does not flash white -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && systemDark)) document.documentElement.classList.add("dark");
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <!-- The same nav sits on every page -->
+  <header>
+    <nav class="container" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="project.html">Projects</a>
+      <a href="contact.html">Contact</a>
+      <button id="dark-btn" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1 id="site-title">Ian<br>Griffith</h1>
+        <p>I study Computer Information Systems at Texas State, class of 2027. I am looking for a cybersecurity analyst internship or <span style="white-space:nowrap">entry-level</span> role.</p>
+        <div class="actions">
+          <a class="button" href="contact.html">Contact me</a>
+          <a class="button quiet" href="project.html">See my projects</a>
+        </div>
+      </div>
+      <img src="images/headshot.jpg" alt="Ian Griffith standing by the Reflecting Pool in Washington, D.C., at sunset" width="800" height="800">
+    </section>
+
+    <section class="container section">
+      <h2>Experience</h2>
+      <ul class="rows">
+        <li><strong>Oracle</strong><span>Junior cybersecurity analyst intern</span></li>
+        <li><strong>Hunting PLC</strong><span>Junior cybersecurity analyst intern</span></li>
+      </ul>
+    </section>
+
+    <section class="container section">
+      <h2>Projects</h2>
+      <article class="feature">
+        <div>
+          <h3>Predicting medical insurance costs</h3>
+          <p>We trained seven models on 1,338 insurance records to predict what a person is charged. A decision tree won, with a typical miss of about $4,600. The neural network did worst.</p>
+          <p class="muted">Python, with Ashton Oliphant, for ISAN&nbsp;3392.</p>
+          <p><a href="insurance-costs/index.html">Try the predictor and see the results</a></p>
+        </div>
+        <div>
+          <h4>Typical miss in dollars</h4>
+          <ul id="model-chart" class="bars"></ul>
+        </div>
+      </article>
+      <div class="gallery">
+        <article class="project">
+          <img src="images/project-password.png" alt="The password checker rating a common password as weak" width="1280" height="800">
+          <h3>Password checker</h3>
+          <p>Rates a password as you type and says what to fix. It looks for common words, runs like 1234 and repeated characters, so &ldquo;password1234&rdquo; does not pass.</p>
+          <p><a href="password-checker/index.html">Test a password</a></p>
+        </article>
+        <article class="project">
+          <img src="images/project-credit.png" alt="The credit score checker showing 755 as Very Good on a scale from 300 to 850" width="1280" height="800">
+          <h3>Credit score checker</h3>
+          <p>Places a score on the scale from Poor to Exceptional and shows what goes into it. There is a small calculator too.</p>
+          <p><a href="credit-score/index.html">Check a score</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2>Skills and where I used them</h2>
+      <!-- This list is empty on purpose. script.js builds it from the skills array. -->
+      <ul id="list" class="rows"></ul>
+    </section>
+
+    <section class="container section">
+      <h2>About me</h2>
+      <p class="lead">I picked Computer Information Systems at <a href="https://www.txst.edu" target="_blank" rel="noopener">Texas State</a> because the field is competitive and always changing. Outside of class I play tennis with my friends.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="container">&copy; 2026 Ian Griffith</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!--
+  Assignment 7:
+  1. The design principle I fixed, and what I changed: Consistency. The Dark mode
+     button and script.js were only on my home page, so I added them to the nav on
+     every page and moved all my colors into :root in styles.css.
+  2. The tools and AI I used: VS Code, Live Server, GitHub Desktop, Cloudflare
+  -->
+</body>
+</html>

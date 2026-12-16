@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting medical insurance costs | Ian Griffith</title>
+  <meta name="description" content="Seven models trained on 1,338 insurance records, and a live version of the one that won.">
+  <link rel="icon" href="../images/icon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <!-- Turn dark mode on before the page shows, so it does not flash white -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && systemDark)) document.documentElement.classList.add("dark");
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <!-- The same nav sits on every page -->
+  <header>
+    <nav class="container" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../project.html" aria-current="page">Projects</a>
+      <a href="../contact.html">Contact</a>
+      <button id="dark-btn" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <h1>Predicting medical insurance costs</h1>
+    <p class="lead">Ashton Oliphant and I trained seven models on 1,338 insurance records for ISAN&nbsp;3392. The decision tree made the best predictions, and it runs below.</p>
+
+    <div class="tool predictor">
+      <form id="person" class="controls">
+        <fieldset>
+          <legend>Smoker</legend>
+          <label><input type="radio" name="isSmoker" value="1" checked> Yes</label>
+          <label><input type="radio" name="isSmoker" value="0"> No</label>
+        </fieldset>
+        <div>
+          <div class="label-row"><label for="age">Age</label><output id="age-out" for="age"></output></div>
+          <input id="age" type="range" min="18" max="64" value="52">
+        </div>
+        <div>
+          <div class="label-row"><label for="bmi">BMI</label><output id="bmi-out" for="bmi"></output></div>
+          <input id="bmi" type="range" min="16" max="53" step="0.5" value="34">
+        </div>
+        <div>
+          <div class="label-row"><label for="children">Children</label><output id="children-out" for="children"></output></div>
+          <input id="children" type="range" min="0" max="5" value="1">
+        </div>
+        <fieldset>
+          <legend>Sex</legend>
+          <label><input type="radio" name="isMale" value="0" checked> Female</label>
+          <label><input type="radio" name="isMale" value="1"> Male</label>
+        </fieldset>
+        <div>
+          <label for="region">Region</label>
+          <select id="region">
+            <option value="northeast">Northeast</option>
+            <option value="northwest">Northwest</option>
+            <option value="southeast">Southeast</option>
+            <option value="southwest" selected>Southwest</option>
+          </select>
+        </div>
+      </form>
+      <div>
+        <h2>Predicted charges</h2>
+        <p id="prediction" class="result" role="status"></p>
+        <h3 style="margin-top:2rem">How the tree got there</h3>
+        <ol id="path" class="path"></ol>
+        <p class="muted small" style="margin-top:1.5rem">This is a class project, not an insurance quote.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <section>
+        <h2>The tree beat everything else</h2>
+        <p>We trained on 802 people and tested on the other 536. The tree explained 85% of the variation in charges for people it had not seen. Linear regression explained 74%.</p>
+        <p>More complicated was not better. The neural network explained only 11%, and averaging three models together did worse than using the tree alone.</p>
+      </section>
+      <section>
+        <h3>Typical miss in dollars</h3>
+        <ul id="model-chart" class="bars"></ul>
+        <p class="muted small">Root mean squared error on the 536 test records. Lower is better.</p>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2>Smoking mattered most</h2>
+      <p>It is the first question the tree asks. In the linear regression, smoking added about $23,700 to the predicted charges with everything else held equal. One more year of age added about $270.</p>
+      <p>Sex made no clear difference in the regression (p = 0.80).</p>
+    </section>
+
+    <section class="section">
+      <h2>How we did it</h2>
+      <ul class="rows">
+        <li><strong>Data</strong><span>Age, sex, BMI, children, smoker, region and charges, with no missing values</span></li>
+        <li><strong>Split</strong><span>60% to train, 40% to test</span></li>
+        <li><strong>Gradient descent</strong><span>Written from scratch in NumPy</span></li>
+        <li><strong>Nearest neighbors</strong><span>Leave-one-out cross-validation picked k = 9</span></li>
+        <li><strong>Decision tree</strong><span>Up to five questions deep, with at least 10 people in every group</span></li>
+        <li><strong>Tools</strong><span>Python, pandas, scikit-learn, statsmodels and Matplotlib</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="container">&copy; 2026 Ian Griffith</p>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="tree.js"></script>
+  <script src="predictor.js"></script>
+</body>
+</html>
