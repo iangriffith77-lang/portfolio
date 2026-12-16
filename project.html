@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Ian Griffith</title>
+  <meta name="description" content="Projects by Ian Griffith: insurance cost prediction, a password checker and a credit score checker.">
+  <link rel="icon" href="images/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Turn dark mode on before the page shows, so it does not flash white -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && systemDark)) document.documentElement.classList.add("dark");
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <!-- The same nav sits on every page -->
+  <header>
+    <nav class="container" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="project.html" aria-current="page">Projects</a>
+      <a href="contact.html">Contact</a>
+      <button id="dark-btn" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <h1>Projects</h1>
+    <p class="lead">All three run in your browser, so you can try them.</p>
+    <section class="page">
+      <article class="feature">
+        <div>
+          <h2>Predicting medical insurance costs</h2>
+          <p>We trained seven models on 1,338 insurance records to predict what a person is charged. A decision tree won, with a typical miss of about $4,600. The neural network did worst.</p>
+          <p class="muted">Python, with Ashton Oliphant, for ISAN&nbsp;3392.</p>
+          <p><a href="insurance-costs/index.html">Try the predictor and see the results</a></p>
+        </div>
+        <div>
+          <h3>Typical miss in dollars</h3>
+          <ul id="model-chart" class="bars"></ul>
+        </div>
+      </article>
+      <div class="gallery">
+        <article class="project">
+          <img src="images/project-password.png" alt="The password checker rating a common password as weak" width="1280" height="800">
+          <h2>Password checker</h2>
+          <p>Rates a password as you type and says what to fix. It looks for common words, runs like 1234 and repeated characters, so &ldquo;password1234&rdquo; does not pass.</p>
+          <p><a href="password-checker/index.html">Test a password</a></p>
+        </article>
+        <article class="project">
+          <img src="images/project-credit.png" alt="The credit score checker showing 755 as Very Good on a scale from 300 to 850" width="1280" height="800">
+          <h2>Credit score checker</h2>
+          <p>Places a score on the scale from Poor to Exceptional and shows what goes into it. There is a small calculator too.</p>
+          <p><a href="credit-score/index.html">Check a score</a></p>
+        </article>
+      </div>
+    </section>
+    <h2>This site</h2>
+    <p>I built it with HTML, CSS and JavaScript over Assignments 5, 6 and 7 in ISAN 3360. Dark mode, the skills list and the charts run on plain JavaScript.</p>
+  </main>
+
+  <footer>
+    <p class="container">&copy; 2026 Ian Griffith</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
